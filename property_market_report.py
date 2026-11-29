@@ -300,7 +300,7 @@ def render_html(a):
       </div>
       <div class="insight-card red">
         <div class="ic-head"><span class="ico">⚠️</span>! Gosford &amp; West Gosford anomalies</div>
-        <div class="ic-body">Gosford shows +50.4% YoY and +17.7% MoM at $1,555,000. West Gosford surged +28.7% MoM to $1,010,099. These extraordinary movements — in suburbs with notably low visit counts (251 and 133 respectively) — may reflect property-mix changes within the median calculation or other data effects. Without sales count data this cannot be verified. Do not use to represent LGA-wide appreciation.</div>
+        <div class="ic-body">Gosford shows +50.4% YoY and +17.7% MoM at $1,555,000. West Gosford surged +28.7% MoM to $1,010,099. These unusually large suburb-level changes need cautious interpretation. Listing visits per property were 251 and 133 respectively, but visits do not measure sales volume. Without sales counts or transaction details, their causes cannot be established; neither figure represents LGA-wide appreciation.</div>
       </div>
       <div class="insight-card green">
         <div class="ic-head"><span class="ico">🏆</span>★ Demand: Wamberal leads</div>
@@ -414,28 +414,28 @@ footer{{text-align:center;font-size:.78rem;color:#94a3b8;margin-top:8px;padding:
   <div class="change-grid">
   {change_cards}
   </div>
-  <p class="note">Gosford CBD and West Gosford show extraordinary single-month jumps. Both have notably low visit counts (251 and 133 respectively); sales count data would be needed to assess what drove these changes. Noraville ($1M, 986 visits) and Wadalba ($1,010k, 865 visits) crossed the $1M threshold with more typical visit activity for their price range.</p>
+  <p class="note">Gosford and West Gosford show unusually large single-month changes; sales counts and transaction details are not available to assess the causes. Noraville reached $1M (986 listing visits per property), while Wadalba remained above $1M at $1,010k (865 visits). Visits measure listing engagement, not sales volume.</p>
 </div>
 
 <!-- YOY GAINERS CHART -->
 <div class="card">
   <h2><span>&#128200;</span> Top House Price Gainers &mdash; Year on Year (&gt;10%)</h2>
   <div class="chart-wrap tall"><canvas id="gainersChart"></canvas></div>
-  <p class="note">[!]#9888; Gosford +50.4% YoY is highlighted; treat with caution as the cause cannot be confirmed without sales count data. Suburbs marked [!]#9888; have YoY changes &gt;25% which may reflect property-mix or other data effects.</p>
+  <p class="note">Gosford +50.4% YoY is highlighted. Flagged suburbs have YoY changes greater than 25% in magnitude; the reasons for these changes cannot be established without sales counts and transaction details.</p>
 </div>
 
 <!-- YOY DECLINERS CHART -->
 <div class="card">
   <h2><span>&#128201;</span> House Price Decliners &mdash; Year on Year</h2>
   <div class="chart-wrap"><canvas id="losersChart"></canvas></div>
-  <p class="note">Wagstaffe -39.5% YoY persists from Sep. Koolewong continues multi-month retreat. Large negative movements may reflect property-mix or other data effects — sales count data would be needed to assess causes.</p>
+  <p class="note">Wagstaffe is down 39.5% YoY and Koolewong is down 19.9% YoY. These are suburb-level medians; sales counts and transaction details are not available to assess the causes.</p>
 </div>
 
 <!-- MOM BIG MOVERS CHART -->
 <div class="card">
   <h2><span>&#128257;</span> House MoM Movements &gt;10% &mdash; October 2026</h2>
   <div class="chart-wrap sm"><canvas id="momChart"></canvas></div>
-  <p class="note">Month-on-month changes above 10% magnitude. West Gosford (+28.7%) and Gosford (+17.7%) are outliers likely driven by sample composition changes.</p>
+  <p class="note">Month-on-month changes above 10% in magnitude. West Gosford (+28.7%) and Gosford (+17.7%) are unusually large; their causes cannot be established from the available data.</p>
 </div>
 
 <!-- APPROACHING $1M -->
@@ -454,7 +454,7 @@ footer{{text-align:center;font-size:.78rem;color:#94a3b8;margin-top:8px;padding:
 <div class="card">
   <h2><span>&#128101;</span> Interested Buyers &mdash; Top 15 by Listing Visits per Property</h2>
   <div class="chart-wrap tall"><canvas id="visChart"></canvas></div>
-  <div class="info-box">&#128161; &ldquo;Listing visits per property&rdquo; is a buyer engagement proxy (REA Group metric), not a count of unique buyers or settled transactions. Top 15 suburbs shown. Wamberal (3,454) and Terrigal (3,014) continue to dominate, suggesting strong aspirational demand for coastal lifestyle properties.</div>
+  <div class="info-box">&#128161; &ldquo;Listing visits per property&rdquo; is a buyer engagement proxy (REA Group metric), not a count of unique buyers or settled transactions. Top 15 suburbs shown. Wamberal (3,454) and Terrigal (3,014) have the highest listing visits per property in this dataset; visits do not establish unique buyers, sales or competition.</div>
 </div>
 
 <!-- NO UNIT SUBURBS -->
@@ -466,7 +466,7 @@ footer{{text-align:center;font-size:.78rem;color:#94a3b8;margin-top:8px;padding:
     <tbody>{nounit_rows}</tbody>
   </table>
   </div>
-  <div class="warn-box">[!]#9888; Absence of a unit median indicates insufficient REA data for a reliable estimate — it does <em>not</em> confirm that no unit stock exists. Erina Heights (house $2,307,500), Pretty Beach ($1,982,500) and Killcare Heights ($1,820,000) are premium lifestyle areas where units may simply not trade frequently enough for a reliable REA median.</div>
+  <div class="warn-box">Absence of a unit median indicates insufficient REA data for a reliable estimate — it does <em>not</em> confirm that no unit stock exists. Erina Heights (house $2,307,500), Pretty Beach ($1,982,500) and Killcare Heights ($1,820,000) have no reported unit median; this does not establish the number of units or sales.</div>
 </div>
 
 <!-- HOUSE YOY FULL TABLE -->
@@ -478,7 +478,7 @@ footer{{text-align:center;font-size:.78rem;color:#94a3b8;margin-top:8px;padding:
     <tbody>{yoy_rows}</tbody>
   </table>
   </div>
-  <p class="note">[!]#9888; marks suburbs with YoY change exceeding &pm;25% — elevated potential for data or property-mix effects; treat these figures with extra caution.</p>
+  <p class="note">Flagged suburbs have YoY changes greater than 25% in magnitude. Treat these unusual changes with caution; sales counts and transaction details are unavailable.</p>
 </div>
 
 <!-- UNIT MOM CHANGES -->
@@ -490,7 +490,7 @@ footer{{text-align:center;font-size:.78rem;color:#94a3b8;margin-top:8px;padding:
     <tbody>{umom_rows}</tbody>
   </table>
   </div>
-  <p class="note">Empire Bay unit dropped -29.1% MoM to $450,000 (from $635k in Sep). No corresponding house movement suggests unit market is separately driven — could reflect a single distressed sale in a thin market. Copacabana unit +18.1% MoM to $1,600,000.</p>
+  <p class="note">Empire Bay unit median fell 29.1% MoM to $450,000 (from $635k in September), while its house median changed by -0.8%. Copacabana unit median rose 18.1% MoM to $1,600,000. Sales counts and transaction details are unavailable; neither unit change has a verified cause.</p>
 </div>
 
 <!-- PRICE BAND DISTRIBUTION -->
@@ -501,7 +501,7 @@ footer{{text-align:center;font-size:.78rem;color:#94a3b8;margin-top:8px;padding:
 </div>
 
 <div class="warn-box">
-  [!]#9888; <strong>Data limitations:</strong> All prices are suburb-level REA Group medians, not transaction-weighted LGA medians. YoY and MoM figures use prior-period REA data. &ldquo;Listing visits per property&rdquo; is an engagement proxy, not unique-buyer or sales data. No sales counts, zoning or feasibility data included. Missing unit median = insufficient REA data, not confirmed zero stock. Changes &gt;25% — especially in suburbs with &lt;500 visits/property — may reflect property-mix or other data effects rather than genuine market moves; sales count data would be needed to confirm. This report is for information only and is not investment advice.
+  <strong>Data limitations:</strong> All prices are suburb-level REA Group medians, not transaction-weighted LGA medians. YoY and MoM figures use prior-period REA data. &ldquo;Listing visits per property&rdquo; is an engagement proxy, not unique-buyer or sales data. No sales counts, zoning or feasibility data included. Missing unit median = insufficient REA data, not confirmed zero stock. Large suburb-level changes require caution; listing visits do not indicate transaction counts, and sales counts and transaction details are unavailable to establish causes. This report is for information only and is not investment advice.
 </div>
 
 <footer>
