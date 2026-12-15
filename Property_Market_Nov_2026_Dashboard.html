@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Central Coast Property Market — Nov 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",sans-serif;background:#f1f5f9;color:#1e293b;padding:24px 16px}
+.container{max-width:960px;margin:0 auto}
+header{text-align:center;margin-bottom:32px}
+header h1{font-size:1.75rem;font-weight:700;color:#1e293b}
+header p{color:#64748b;margin-top:6px;font-size:.95rem}
+@media print{header p{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:24px;margin-bottom:24px}
+.card h2{font-size:1.1rem;font-weight:600;color:#1e293b;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f1f5f9}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:640px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#f8fafc;border-radius:10px;padding:16px;text-align:center;border:1px solid #e2e8f0}
+.kpi .val{font-size:1.4rem;font-weight:700;color:#2563eb}
+.kpi .val.green{color:#16a34a}.kpi .val.amber{color:#d97706}.kpi .val.red{color:#dc2626}
+.kpi .lbl{font-size:.78rem;color:#64748b;margin-top:4px;font-weight:500}
+.kpi .sub{font-size:.72rem;color:#94a3b8;margin-top:2px}
+.change-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.change-card{border-radius:10px;padding:18px;border:1px solid #e2e8f0}
+.change-card.up{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#86efac}
+.change-card.down{background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#fdba74}
+.change-card.warn{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fca5a5}
+.change-card .suburb-name{font-size:.95rem;font-weight:700;color:#1d4ed8;margin-bottom:4px}
+.change-card.up .suburb-name{color:#15803d}.change-card.down .suburb-name{color:#b45309}.change-card.warn .suburb-name{color:#b91c1c}
+.change-card .price{font-size:1.2rem;font-weight:700;color:#1e293b;margin:4px 0 8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{padding:3px 9px;border-radius:20px;font-size:.73rem;font-weight:600}
+.badge.green{background:#dcfce7;color:#15803d}.badge.blue{background:#dbeafe;color:#1d4ed8}
+.badge.amber{background:#fef9c3;color:#a16207}.badge.red{background:#fee2e2;color:#b91c1c}
+.badge.gray{background:#f1f5f9;color:#475569}
+.chart-wrap{position:relative;height:340px}
+.chart-wrap.tall{height:430px}.chart-wrap.sm{height:260px}
+table{border-collapse:collapse;width:100%;font-size:.875rem}
+th{text-align:left;padding:9px 12px;background:#f8fafc;font-weight:600;color:#475569;border-bottom:2px solid #e2e8f0}
+td{padding:8px 12px;border-bottom:1px solid #f1f5f9}
+tr:nth-child(even) td{background:#fafafa}
+.pos{color:#16a34a;font-weight:600}.neg{color:#dc2626;font-weight:600}
+.tag-green{color:#16a34a;font-weight:600}.tag-amber{color:#d97706;font-weight:600}.tag-red{color:#dc2626;font-weight:600}
+.note{font-size:.82rem;color:#64748b;margin-top:12px;font-style:italic}
+.scroll{overflow-x:auto}
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.insight-grid{grid-template-columns:1fr}}
+.insight-card{background:#f8fafc;border-radius:10px;padding:16px;border-left:4px solid #2563eb}
+.insight-card.green{border-left-color:#16a34a}.insight-card.amber{border-left-color:#d97706}.insight-card.red{border-left-color:#dc2626}
+.ic-head{font-weight:700;font-size:.9rem;color:#1e293b;margin-bottom:6px}
+.ic-body{font-size:.82rem;color:#475569;line-height:1.5}
+.warn-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:12px 14px;font-size:.8rem;color:#92400e;margin-top:14px}
+.info-box{background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:12px 14px;font-size:.8rem;color:#1e40af;margin-top:14px}
+footer{text-align:center;font-size:.78rem;color:#94a3b8;margin-top:8px;padding:16px}
+@media print{.card{break-inside:avoid;page-break-inside:avoid}.insight-grid{break-inside:avoid;page-break-inside:avoid}.insight-card{break-inside:avoid;page-break-inside:avoid}.change-grid{break-inside:avoid;page-break-inside:avoid}.change-card{break-inside:avoid;page-break-inside:avoid}.kpi-grid{break-inside:avoid;page-break-inside:avoid}.warn-box{break-inside:avoid;page-break-inside:avoid}.card h2 span{display:none}.ico{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Central Coast Property Market — Nov 2026</h1>
+  <p>72 suburbs tracked &nbsp;|&nbsp; Source: REA Group &nbsp;|&nbsp; Analysis: See-Change Solutions &nbsp;|&nbsp; Generated 15 December 2026</p>
+</header>
+
+<!-- MARKET OVERVIEW KPIs -->
+<div class="card">
+  <h2><span>&#128202;</span> Market Overview &mdash; Nov 2026</h2>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">72</div><div class="lbl">Suburbs Tracked</div></div>
+    <div class="kpi"><div class="val amber">$1,108,750</div><div class="lbl">Median House Price</div><div class="sub">-$36,750 vs Sep</div></div>
+    <div class="kpi"><div class="val green">+1.9%</div><div class="lbl">Mean House YoY Growth</div></div>
+    <div class="kpi"><div class="val">$750,000</div><div class="lbl">Median Unit Price</div></div>
+    <div class="kpi"><div class="val">49</div><div class="lbl">Suburbs at/above $1M (house)</div></div>
+    <div class="kpi"><div class="val amber">4</div><div class="lbl">Approaching $1M (&ge;$960k)</div></div>
+    <div class="kpi"><div class="val amber">5</div><div class="lbl">No unit median reported</div></div>
+    <div class="kpi"><div class="val">836</div><div class="lbl">Median interested buyers/property (engagement proxy)</div></div>
+  </div>
+</div>
+
+<!-- KEY INSIGHTS -->
+<div class="card">
+  <h2><span>&#128161;</span> Key Insights &mdash; Nov 2026</h2>
+  
+    <div class="insight-grid">
+      <div class="insight-card amber">
+        <div class="ic-head"><span class="ico">📉</span>↓ Median softening</div>
+        <div class="ic-body">Median house price eased $15,250 from September's $1,145,500. YoY growth also moderated to +2.81% from +3.65%. October reflects a mild correction after two months of gains, though the market remains broadly above $1M median.</div>
+      </div>
+      <div class="insight-card green">
+        <div class="ic-head"><span class="ico">✅</span>✓ 51 suburbs at or above $1M</div>
+        <div class="ic-body">Net gain of 2 suburbs from September's 49. Noraville crossed the threshold at exactly $1,000,000. Wadalba confirmed its September crossing at $1,010,000. West Gosford also jumped above $1M this month (+28.7% MoM) but warrants independent verification given the magnitude of the move.</div>
+      </div>
+      <div class="insight-card red">
+        <div class="ic-head"><span class="ico">⚠️</span>! Gosford &amp; West Gosford anomalies</div>
+        <div class="ic-body">Gosford shows +50.4% YoY and +17.7% MoM at $1,555,000. West Gosford surged +28.7% MoM to $1,010,099. These unusually large suburb-level changes need cautious interpretation. Listing visits per property were 251 and 133 respectively, but visits do not measure sales volume. Without sales counts or transaction details, their causes cannot be established; neither figure represents LGA-wide appreciation.</div>
+      </div>
+      <div class="insight-card green">
+        <div class="ic-head"><span class="ico">🏆</span>★ Demand: Wamberal leads</div>
+        <div class="ic-body">Wamberal (3,454 visits/property) overtakes September's leader Terrigal (now 3,014). Both are coastal lifestyle suburbs above $1.6M. Bateau Bay (2,773) remains highest-engagement suburb in the accessible $1M–$1.3M band — sustained buyer engagement (listing visits proxy, not unique buyers) continues despite median softening.</div>
+      </div>
+    </div>
+
+</div>
+
+<!-- STATUS CHANGES -->
+<div class="card">
+  <h2><span>&#128260;</span> Suburb Status Changes &mdash; September to October 2026</h2>
+  <div class="change-grid">
+  
+    <div class="change-card up">
+      <div class="suburb-name">Noraville &mdash; New $1M suburb</div>
+      <div class="price">$1,000,000</div>
+      <div class="badges">
+        <span class="badge green">Sub-$1M → $1M</span>
+        <span class="badge green">-5.7% MoM from Sep $947,500</span>
+        <span class="badge blue">+11.4% YoY</span>
+      </div>
+    </div>
+    <div class="change-card up">
+      <div class="suburb-name">Wadalba &mdash; Confirmed $1M+</div>
+      <div class="price">$1,010,000</div>
+      <div class="badges">
+        <span class="badge blue">Sep crossing confirmed</span>
+        <span class="badge green">+1.0% MoM steady</span>
+        <span class="badge green">+9.8% YoY</span>
+      </div>
+    </div>
+    <div class="change-card warn">
+      <div class="suburb-name">Gosford &mdash; Extreme MoM surge</div>
+      <div class="price">$1,555,000</div>
+      <div class="badges">
+        <span class="badge amber">+17.7% MoM +$233k</span>
+        <span class="badge red">+50.4% YoY — may reflect data effects</span>
+      </div>
+    </div>
+    <div class="change-card warn">
+      <div class="suburb-name">West Gosford &mdash; Crossed $1M</div>
+      <div class="price">$1,010,099</div>
+      <div class="badges">
+        <span class="badge amber">+28.7% MoM from $785k Sep</span>
+        <span class="badge red">+7.0% YoY — 133 visits only</span>
+      </div>
+    </div>
+    <div class="change-card down">
+      <div class="suburb-name">Empire Bay unit &mdash; Sharp drop</div>
+      <div class="price">Unit $450,000</div>
+      <div class="badges">
+        <span class="badge red">-29.1% unit MoM</span>
+        <span class="badge amber">From $635k Sep</span>
+        <span class="badge gray">House stable $1.29M</span>
+      </div>
+    </div>
+    <div class="change-card down">
+      <div class="suburb-name">Koolewong &mdash; Continued decline</div>
+      <div class="price">$885,000</div>
+      <div class="badges">
+        <span class="badge red">-3.8% MoM Oct</span>
+        <span class="badge red">-19.9% YoY</span>
+        <span class="badge amber">From $975k near-$1M in Aug</span>
+      </div>
+    </div>
+
+  </div>
+  <p class="note">Gosford and West Gosford show unusually large single-month changes; sales counts and transaction details are not available to assess the causes. Noraville reached $1M (986 listing visits per property), while Wadalba remained above $1M at $1,010k (865 visits). Visits measure listing engagement, not sales volume.</p>
+</div>
+
+<!-- YOY GAINERS CHART -->
+<div class="card">
+  <h2><span>&#128200;</span> Top House Price Gainers &mdash; Year on Year (&gt;10%)</h2>
+  <div class="chart-wrap tall"><canvas id="gainersChart"></canvas></div>
+  <p class="note">Gosford +50.4% YoY is highlighted. Flagged suburbs have YoY changes greater than 25% in magnitude; the reasons for these changes cannot be established without sales counts and transaction details.</p>
+</div>
+
+<!-- YOY DECLINERS CHART -->
+<div class="card">
+  <h2><span>&#128201;</span> House Price Decliners &mdash; Year on Year</h2>
+  <div class="chart-wrap"><canvas id="losersChart"></canvas></div>
+  <p class="note">Wagstaffe is down 39.5% YoY and Koolewong is down 19.9% YoY. These are suburb-level medians; sales counts and transaction details are not available to assess the causes.</p>
+</div>
+
+<!-- MOM BIG MOVERS CHART -->
+<div class="card">
+  <h2><span>&#128257;</span> House MoM Movements &gt;10% &mdash; October 2026</h2>
+  <div class="chart-wrap sm"><canvas id="momChart"></canvas></div>
+  <p class="note">Month-on-month changes above 10% in magnitude. West Gosford (+28.7%) and Gosford (+17.7%) are unusually large; their causes cannot be established from the available data.</p>
+</div>
+
+<!-- APPROACHING $1M -->
+<div class="card">
+  <h2><span>&#128280;</span> Approaching $1M &mdash; Suburbs &ge;$960k</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Suburb</th><th>House Price</th><th>Gap to $1M</th><th>MoM</th><th>YoY</th><th>Unit Price</th><th>Visits/prop</th><th>Outlook</th></tr></thead>
+    <tbody><tr><td><strong>Tascott</strong></td><td>$985,000</td><td>$15,000</td><td class="neg">-3.4%</td><td class="neg">-6.2%</td><td>$750,000</td><td>1,146</td><td>🔴 Retreating</td></tr><tr><td><strong>Killarney Vale</strong></td><td>$975,000</td><td>$25,000</td><td class="neg">-1.3%</td><td class="pos">+5.4%</td><td>$790,000</td><td>1,605</td><td>🟡 Steady</td></tr><tr><td><strong>Niagara Park</strong></td><td>$972,000</td><td>$28,000</td><td class="pos">+0.0%</td><td class="pos">+11.7%</td><td>$836,000</td><td>624</td><td>🟡 Steady</td></tr><tr><td><strong>Wyongah</strong></td><td>$962,500</td><td>$37,500</td><td class="pos">+0.0%</td><td class="pos">+16.7%</td><td>$690,000</td><td>598</td><td>🟡 Steady</td></tr></tbody>
+  </table>
+  </div>
+  <p class="note">Tascott ($985,000, -3.4% MoM) is closest to the $1M threshold. Killarney Vale ($975,000, -1.3% MoM, +5.4% YoY); Niagara Park ($972,000, +0.0% MoM, +11.7% YoY); Wyongah ($962,500, +0.0% MoM, +16.7% YoY) (others). All remain candidates if momentum returns.</p>
+</div>
+
+<!-- INTERESTED BUYERS CHART -->
+<div class="card">
+  <h2><span>&#128101;</span> Interested Buyers &mdash; Top 15 by Listing Visits per Property</h2>
+  <div class="chart-wrap tall"><canvas id="visChart"></canvas></div>
+  <div class="info-box">&#128161; &ldquo;Listing visits per property&rdquo; is a buyer engagement proxy (REA Group metric), not a count of unique buyers or settled transactions. Top 15 suburbs shown. Wamberal (3,454) and Terrigal (3,014) have the highest listing visits per property in this dataset; visits do not establish unique buyers, sales or competition.</div>
+</div>
+
+<!-- NO UNIT SUBURBS -->
+<div class="card">
+  <h2><span>&#127968;</span> Suburbs with No Unit Price Data</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Suburb</th><th>House Price</th><th>House YoY</th><th>House Rent</th><th>Visits/prop</th><th>$1M Flag</th></tr></thead>
+    <tbody><tr><td><strong>Erina Heights</strong></td><td>$1,965,000</td><td class="neg">-27.9%</td><td>$1150/wk</td><td>291</td><td class="tag-green">Y</td></tr><tr><td><strong>Killcare Heights</strong></td><td>$1,820,000</td><td class="neg">-14.1%</td><td>$1025/wk</td><td>379</td><td class="tag-green">Y</td></tr><tr><td><strong>Pretty Beach (Central Coast - NSW)</strong></td><td>$1,815,000</td><td class="pos">+10.0%</td><td>$963/wk</td><td>327</td><td class="tag-green">Y</td></tr><tr><td><strong>Bensville</strong></td><td>$1,255,000</td><td class="pos">+5.0%</td><td>$800/wk</td><td>785</td><td class="tag-green">Y</td></tr><tr><td><strong>Warnervale</strong></td><td>$830,000</td><td class="neg">-19.0%</td><td>$800/wk</td><td>291</td><td class="tag-amber">N</td></tr></tbody>
+  </table>
+  </div>
+  <div class="warn-box">Absence of a unit median indicates insufficient REA data for a reliable estimate — it does <em>not</em> confirm that no unit stock exists. Erina Heights (house $2,307,500), Pretty Beach ($1,982,500) and Killcare Heights ($1,820,000) have no reported unit median; this does not establish the number of units or sales.</div>
+</div>
+
+<!-- HOUSE YOY FULL TABLE -->
+<div class="card">
+  <h2><span>&#128196;</span> All House YoY Changes &gt;&pm;10% (17 suburbs)</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Suburb</th><th>House Price</th><th>YoY</th><th>MoM</th></tr></thead>
+    <tbody><tr><td><strong>Gosford ⚠️</strong></td><td>$1,555,000</td><td class="pos">+58.7%</td><td class="pos">+0.0%</td></tr><tr><td><strong>Pearl Beach</strong></td><td>$1,975,000</td><td class="pos">+23.4%</td><td class="pos">+3.7%</td></tr><tr><td><strong>Norah Head</strong></td><td>$1,850,000</td><td class="pos">+22.1%</td><td class="pos">+12.1%</td></tr><tr><td><strong>Wyongah</strong></td><td>$962,500</td><td class="pos">+16.7%</td><td class="pos">+0.0%</td></tr><tr><td><strong>Empire Bay</strong></td><td>$1,295,000</td><td class="pos">+15.6%</td><td class="pos">+0.4%</td></tr><tr><td><strong>The Entrance</strong></td><td>$1,075,000</td><td class="pos">+13.2%</td><td class="neg">-2.3%</td></tr><tr><td><strong>Springfield (Central Coast - NSW)</strong></td><td>$1,107,500</td><td class="pos">+12.1%</td><td class="pos">+6.0%</td></tr><tr><td><strong>Wyong</strong></td><td>$950,000</td><td class="pos">+11.7%</td><td class="pos">+0.0%</td></tr><tr><td><strong>Niagara Park</strong></td><td>$972,000</td><td class="pos">+11.7%</td><td class="pos">+0.0%</td></tr><tr><td><strong>Tuggerawong</strong></td><td>$930,000</td><td class="pos">+11.0%</td><td class="pos">+0.3%</td></tr><tr><td><strong>East Gosford</strong></td><td>$1,100,000</td><td class="neg">-10.2%</td><td class="neg">-3.5%</td></tr><tr><td><strong>Killcare Heights</strong></td><td>$1,820,000</td><td class="neg">-14.1%</td><td class="pos">+0.0%</td></tr><tr><td><strong>Warnervale</strong></td><td>$830,000</td><td class="neg">-19.0%</td><td class="pos">+0.0%</td></tr><tr><td><strong>Point Frederick</strong></td><td>$1,730,000</td><td class="neg">-19.5%</td><td class="neg">-13.1%</td></tr><tr><td><strong>Koolewong</strong></td><td>$850,000</td><td class="neg">-23.4%</td><td class="neg">-4.0%</td></tr><tr><td><strong>Erina Heights ⚠️</strong></td><td>$1,965,000</td><td class="neg">-27.9%</td><td class="neg">-14.8%</td></tr><tr><td><strong>Wagstaffe ⚠️</strong></td><td>$1,200,000</td><td class="neg">-40.4%</td><td class="neg">-4.0%</td></tr></tbody>
+  </table>
+  </div>
+  <p class="note">Flagged suburbs have YoY changes greater than 25% in magnitude. Treat these unusual changes with caution; sales counts and transaction details are unavailable.</p>
+</div>
+
+<!-- UNIT MOM CHANGES -->
+<div class="card">
+  <h2><span>&#127970;</span> Unit MoM Changes &gt;&pm;10% (4 suburbs)</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Suburb</th><th>Unit Price</th><th>Unit MoM</th></tr></thead>
+    <tbody><tr><td><strong>Tuggerah</strong></td><td>$650,000</td><td class="neg">-12.8%</td></tr><tr><td><strong>Magenta (NSW)</strong></td><td>$750,000</td><td class="neg">-18.5%</td></tr><tr><td><strong>Wyee</strong></td><td>$612,550</td><td class="neg">-19.9%</td></tr><tr><td><strong>Empire Bay</strong></td><td>$350,000</td><td class="neg">-22.2%</td></tr></tbody>
+  </table>
+  </div>
+  <p class="note">Empire Bay unit median fell 29.1% MoM to $450,000 (from $635k in September), while its house median changed by -0.8%. Copacabana unit median rose 18.1% MoM to $1,600,000. Sales counts and transaction details are unavailable; neither unit change has a verified cause.</p>
+</div>
+
+<!-- PRICE BAND DISTRIBUTION -->
+<div class="card">
+  <h2><span>&#128205;</span> House Price Band Distribution &mdash; 72 Suburbs</h2>
+  <div class="chart-wrap sm"><canvas id="bandChart"></canvas></div>
+  <p class="note">Count of suburbs by house price band. Not weighted by listing volume or sales count. The $1M-$1.25M band is the most densely populated.</p>
+</div>
+
+<div class="warn-box">
+  <strong>Data limitations:</strong> All prices are suburb-level REA Group medians, not transaction-weighted LGA medians. YoY and MoM figures use prior-period REA data. &ldquo;Listing visits per property&rdquo; is an engagement proxy, not unique-buyer or sales data. No sales counts, zoning or feasibility data included. Missing unit median = insufficient REA data, not confirmed zero stock. Large suburb-level changes require caution; listing visits do not indicate transaction counts, and sales counts and transaction details are unavailable to establish causes. This report is for information only and is not investment advice.
+</div>
+
+<footer>
+  <p>Source: REA Group &nbsp;|&nbsp; Central Coast LGA &nbsp;|&nbsp; Nov 2026 &nbsp;|&nbsp; Generated 15 December 2026</p>
+  <p>See-Change Solutions &nbsp;|&nbsp; <a href="https://councildata.ai">councildata.ai</a></p>
+</footer>
+
+</div><!-- /container -->
+
+<script>
+const gainersLabels = ["Tuggerawong", "Niagara Park", "Wyong", "Springfield (Central Coast - NSW)", "The Entrance", "Empire Bay", "Wyongah", "Norah Head", "Pearl Beach", "Gosford"];
+const gainersData = [11.0, 11.7, 11.7, 12.1, 13.2, 15.6, 16.7, 22.1, 23.4, 58.7];
+new Chart(document.getElementById("gainersChart"), {
+  type: "bar",
+  data: { labels: gainersLabels, datasets: [{
+    label: "YoY Change (%)",
+    data: gainersData,
+    backgroundColor: gainersData.map(v => v > 25 ? "rgba(220,38,38,0.8)" : "rgba(22,163,74,0.75)"),
+    borderColor: gainersData.map(v => v > 25 ? "rgba(185,28,28,1)" : "rgba(15,118,54,1)"),
+    borderWidth: 1
+  }] },
+  options: { indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => " +" + ctx.parsed.x + "%" } } },
+    scales: { x: { title: { display: true, text: "YoY Change (%)" }, grid: { color: "#f1f5f9" } },
+               y: { grid: { display: false } } } } });
+
+const losersLabels = ["Wagstaffe", "Erina Heights", "Koolewong", "Point Frederick", "Warnervale", "Killcare Heights", "East Gosford"];
+const losersData = [-40.4, -27.9, -23.4, -19.5, -19.0, -14.1, -10.2];
+new Chart(document.getElementById("losersChart"), {
+  type: "bar",
+  data: { labels: losersLabels, datasets: [{
+    label: "YoY Change (%)",
+    data: losersData,
+    backgroundColor: "rgba(220,38,38,0.75)",
+    borderColor: "rgba(185,28,28,1)", borderWidth: 1
+  }] },
+  options: { indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => " " + ctx.parsed.x + "%" } } },
+    scales: { x: { title: { display: true, text: "YoY Change (%)" }, grid: { color: "#f1f5f9" } },
+               y: { grid: { display: false } } } } });
+
+const momLabels = ["Erina Heights", "Point Frederick", "Norah Head"];
+const momData = [-14.8, -13.1, 12.1];
+const momColors = ["rgba(220,38,38,0.75)", "rgba(220,38,38,0.75)", "rgba(22,163,74,0.75)"];
+new Chart(document.getElementById("momChart"), {
+  type: "bar",
+  data: { labels: momLabels, datasets: [{
+    label: "MoM Change (%)", data: momData,
+    backgroundColor: momColors, borderWidth: 1
+  }] },
+  options: { indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { x: { title: { display: true, text: "MoM Change (%)" }, grid: { color: "#f1f5f9" } },
+               y: { grid: { display: false } } } } });
+
+const visLabels = ["Gorokan", "Woy Woy", "Avoca Beach", "Ourimbah", "Killarney Vale", "Tumbi Umbi", "Green Point (Central Coast - NSW)", "Wyoming", "Narara", "Berkeley Vale", "Lisarow", "Umina Beach", "Bateau Bay", "Terrigal", "Wamberal"];
+const visData = [1346.0, 1467.0, 1469.0, 1571.0, 1605.0, 1711.0, 1737.0, 1739.0, 1942.0, 2160.0, 2214.0, 2279.0, 2658.0, 2733.0, 2981.0];
+const visPrices = ["$846,750", "$1,085,000", "$1,687,500", "$1,110,000", "$975,000", "$1,040,000", "$1,324,500", "$950,000", "$1,002,000", "$1,040,000", "$1,285,000", "$1,205,000", "$1,210,000", "$1,600,000", "$1,750,000"];
+new Chart(document.getElementById("visChart"), {
+  type: "bar",
+  data: { labels: visLabels, datasets: [{
+    label: "Visits per property", data: visData,
+    backgroundColor: "rgba(37,99,235,0.72)",
+    borderColor: "rgba(29,78,216,1)", borderWidth: 1
+  }] },
+  options: { indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { afterLabel: ctx => "House: " + visPrices[ctx.dataIndex] } } },
+    scales: { x: { title: { display: true, text: "Listing visits per property" }, grid: { color: "#f1f5f9" } },
+               y: { grid: { display: false } } } } });
+
+const bandLabels = ["Under $900k", "$900k-$1M", "$1M-$1.25M", "$1.25M-$1.5M", "$1.5M-$2M", "$2M+"];
+const bandData = [11, 12, 21, 10, 16, 2];
+new Chart(document.getElementById("bandChart"), {
+  type: "bar",
+  data: { labels: bandLabels, datasets: [{
+    label: "Number of suburbs", data: bandData,
+    backgroundColor: ["rgba(100,116,139,0.7)","rgba(37,99,235,0.7)","rgba(22,163,74,0.7)","rgba(234,179,8,0.7)","rgba(234,88,12,0.7)","rgba(185,28,28,0.7)"],
+    borderWidth: 1
+  }] },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => " " + ctx.parsed.y + " suburbs" } } },
+    scales: { y: { title: { display: true, text: "Number of suburbs" }, grid: { color: "#f1f5f9" } },
+               x: { grid: { display: false } } } } });
+</script>
+</body>
+</html>
